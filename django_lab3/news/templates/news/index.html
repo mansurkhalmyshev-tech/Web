@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header class="header"><div class="container"><h1>{{ title }}</h1><p>Последние опубликованные материалы</p></div></header>
+<main class="container">
+    {% for item in news %}
+        <article class="news-card">
+            {% if item.photo %}<img class="news-photo" src="{{ item.photo.url }}" alt="{{ item.title }}">{% endif %}
+            <div class="news-body">
+                <h2>{{ item.title }}</h2>
+                <time>{{ item.created_at|date:'d.m.Y H:i' }}</time>
+                <p>{{ item.content|linebreaksbr }}</p>
+            </div>
+        </article>
+    {% empty %}
+        <p class="empty">Пока новостей нет. Добавьте первую запись через <a href="/admin/">админ-панель</a>.</p>
+    {% endfor %}
+</main>
+<footer class="footer"><div class="container">Учебный проект Django — лабораторная работа № 3</div></footer>
+</body>
+</html>
